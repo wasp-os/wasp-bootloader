@@ -18,7 +18,7 @@ jobs:
     - name: Install toolchain
       run: |
         sudo apt-get update
-        sudo apt-get install -y gcc-arm-none-eabi
+        sudo apt-get install -y gcc-arm-none-eabi picolibc-arm-none-eabi
 
     - name: Build PineTime bootloader
       # Same invocation that wasp-os uses to build the bootloader

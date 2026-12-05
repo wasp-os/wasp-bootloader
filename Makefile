@@ -259,6 +259,7 @@ CFLAGS += -DSOFTDEVICE_PRESENT
 CFLAGS += -DFLOAT_ABI_HARD
 CFLAGS += -DDFU_APP_DATA_RESERVED=0
 CFLAGS += $(MCU_FLAGS)
+CFLAGS += --specs=picolibc.specs
 
 CFLAGS += -DUF2_VERSION='"$(GIT_VERSION) $(GIT_SUBMODULE_VERSIONS) $(SD_NAME) $(SD_VERSION)"'
 CFLAGS += -DBLEDIS_FW_VERSION='"$(GIT_VERSION) $(SD_NAME) $(SD_VERSION)"'
@@ -281,8 +282,8 @@ LDFLAGS += -mfloat-abi=hard -mfpu=fpv4-sp-d16
 # let linker to dump unused sections
 LDFLAGS += -Wl,--gc-sections
 
-# use newlib in nano version
-LDFLAGS += --specs=nano.specs -lc -lnosys
+# use picolibc; the nrfx startup code replaces crt0
+LDFLAGS += --specs=picolibc.specs -nostartfiles -lc
 
 #******************************************************************************
 # Assembler flags
@@ -294,6 +295,7 @@ ASMFLAGS += -DBLE_STACK_SUPPORT_REQD
 ASMFLAGS += -DSWI_DISABLE0
 ASMFLAGS += -DSOFTDEVICE_PRESENT
 ASMFLAGS += -DFLOAT_ABI_HARD
+ASMFLAGS += -D__STARTUP_CLEAR_BSS -D__START=main
 ASMFLAGS += $(MCU_FLAGS)
 
 C_SOURCE_FILE_NAMES = $(notdir $(C_SOURCE_FILES))
